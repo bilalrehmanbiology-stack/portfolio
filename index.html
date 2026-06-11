@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bilal Rehman — Microbiologist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="image-slot.js"></script>
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-2:#F4F4F4;
+    --ink:#0A0A0A;
+    --ink-soft:#525252;
+    --ink-faint:#8A8A8A;
+    --line:#E6E6E6;
+    --line-2:#D2D2D2;
+    --accent:#0A0A0A;
+    --accent-soft:rgba(10,10,10,0.07);
+    --accent-ink:#0A0A0A;
+    --serif:"Newsreader", Georgia, serif;
+    --sans:"Hanken Grotesk", system-ui, -apple-system, sans-serif;
+    --maxw:1080px;
+    --pad:clamp(20px, 5vw, 64px);
+    --fs:17px;      /* single body text size */
+    --label:13px;   /* single small-label size */
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:var(--fs);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--accent-soft);}
+  a{color:inherit;}
+
+  /* ---------- Layout helpers ---------- */
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);}
+  .eyebrow{
+    font-size:var(--label);
+    font-weight:600;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent-ink);
+    display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{
+    content:attr(data-num);
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:500;
+    letter-spacing:0;
+    text-transform:none;
+    color:var(--ink-faint);
+    font-size:15px;
+  }
+  .section{padding-block:clamp(60px, 9vw, 120px);border-top:1px solid var(--line);}
+  .section-head{margin-bottom:clamp(32px,5vw,56px);max-width:760px;}
+  .section-head h2{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(30px, 4.4vw, 46px);
+    line-height:1.08;
+    letter-spacing:-0.012em;
+    margin:18px 0 0;
+  }
+  .lead{
+    font-family:var(--serif);
+    font-size:var(--fs);
+    line-height:1.6;
+    color:var(--ink-soft);
+    margin:16px 0 0;
+    max-width:62ch;
+  }
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:blur(12px) saturate(1.1);
+    -webkit-backdrop-filter:blur(12px) saturate(1.1);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  header.nav.scrolled{border-bottom-color:var(--line);}
+  .nav-inner{
+    max-width:1240px;margin:0 auto;
+    padding:14px var(--pad);
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .brand{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:19px;
+    letter-spacing:-0.01em;
+    text-decoration:none;
+    display:flex;align-items:center;gap:10px;
+    white-space:nowrap;
+  }
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0;}
+  .nav-links a{
+    text-decoration:none;
+    font-size:var(--label);
+    font-weight:500;
+    color:var(--ink-soft);
+    padding:7px 12px;
+    border-radius:999px;
+    transition:color .2s ease, background .2s ease;
+    white-space:nowrap;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--bg-2);}
+  .nav-links a.active{color:var(--accent-ink);background:var(--accent-soft);}
+  .nav-cta{
+    text-decoration:none;font-size:var(--label);font-weight:600;
+    color:var(--bg);background:var(--ink);
+    padding:9px 16px;border-radius:999px;
+    transition:transform .15s ease, background .2s ease;white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--accent-ink);transform:translateY(-1px);}
+  .nav-toggle{display:none;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:clamp(48px,8vw,96px);padding-bottom:clamp(48px,8vw,104px);}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.45fr 1fr;
+    gap:clamp(32px,6vw,72px);
+    align-items:center;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(48px, 9vw, 104px);
+    line-height:0.96;
+    letter-spacing:-0.025em;
+    margin:18px 0 0;
+  }
+  .hero h1 em{font-style:italic;color:var(--accent-ink);font-weight:400;}
+  .hero .role{
+    margin-top:22px;
+    font-size:var(--fs);
+    color:var(--ink-soft);
+    max-width:48ch;
+    line-height:1.6;
+  }
+  .hero .meta{
+    margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:var(--label);font-weight:500;color:var(--ink-soft);
+    background:var(--bg-2);border:1px solid var(--line);
+    padding:8px 14px;border-radius:999px;
+  }
+  .chip svg{width:15px;height:15px;flex:none;color:var(--accent-ink);}
+  .hero-actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    text-decoration:none;font-weight:600;font-size:var(--fs);
+    padding:12px 22px;border-radius:999px;
+    transition:transform .15s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn-primary{background:var(--ink);color:var(--bg);}
+  .btn-primary:hover{background:var(--accent-ink);transform:translateY(-2px);}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2);}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px);}
+  .btn svg{width:17px;height:17px;}
+
+  .portrait-wrap{position:relative;justify-self:end;width:100%;max-width:380px;}
+  .portrait-wrap image-slot,.portrait-wrap img.headshot{
+    width:100%;aspect-ratio:4/5;display:block;object-fit:cover;
+    border:1px solid var(--line-2);border-radius:14px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.30);
+  }
+  .portrait-frame{
+    position:absolute;inset:-14px -14px auto auto;
+    width:100%;height:100%;border:1px solid var(--accent);
+    border-radius:14px;z-index:-1;opacity:.5;
+  }
+  .portrait-tag{
+    position:absolute;left:-10px;bottom:18px;
+    background:var(--bg);border:1px solid var(--line);
+    border-radius:999px;padding:7px 15px;
+    font-family:var(--serif);font-style:italic;font-size:var(--fs);color:var(--ink-soft);
+    box-shadow:0 12px 24px -16px rgba(0,0,0,.16);white-space:nowrap;
+  }
+
+  /* ---------- Pillars (Achievements / Strengths / Goals) ---------- */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;}
+  .pillar{background:var(--bg);padding:clamp(26px,3vw,38px);}
+  .pillar .ph{
+    font-family:var(--serif);font-size:21px;font-weight:500;
+    display:flex;align-items:baseline;gap:12px;margin:0 0 18px;
+  }
+  .pillar .ph b{
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    color:var(--accent-ink);font-size:var(--label);
+  }
+  .pillar ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;}
+  .pillar li{position:relative;padding-left:22px;font-size:var(--fs);color:var(--ink-soft);line-height:1.55;}
+  .pillar li::before{
+    content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;
+    background:var(--accent);
+  }
+  .pillar li strong{color:var(--ink);font-weight:600;}
+
+  /* ---------- Research interests ---------- */
+  .ri-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 60px;}
+  .ri{padding:24px 0;border-top:1px solid var(--line);}
+  .ri h3{font-family:var(--serif);font-weight:500;font-size:21px;margin:0 0 6px;line-height:1.2;}
+  .ri p{margin:0;font-size:var(--fs);color:var(--ink-soft);line-height:1.55;max-width:48ch;}
+  @media (max-width:680px){.ri-grid{grid-template-columns:1fr;gap:0;}}
+
+  /* ---------- Online courses ---------- */
+  .course-list{display:flex;flex-direction:column;}
+  .course{display:flex;justify-content:space-between;align-items:baseline;gap:28px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;transition:padding-left .2s ease;}
+  .course:first-child{border-top:none;}
+  .course .ct{font-size:var(--fs);color:var(--ink);line-height:1.4;}
+  .course .cu{font-size:var(--label);color:var(--ink-faint);text-align:right;flex:0 0 auto;max-width:46%;display:flex;align-items:baseline;gap:16px;justify-content:flex-end;}
+  a.course:hover{padding-left:8px;}
+  a.course .cv{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:border-color .2s ease;}
+  a.course:hover .cv{border-color:var(--ink);}
+  .course .cv svg{width:13px;height:13px;flex:none;}
+  @media (max-width:560px){.course{flex-direction:column;gap:5px;}.course .cu{text-align:left;max-width:100%;justify-content:flex-start;}}
+
+  /* in-progress badge */
+  .course .ct .ip{display:inline-flex;align-items:center;gap:6px;font-size:var(--label);font-weight:600;color:var(--ink-soft);background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-left:12px;vertical-align:middle;}
+  .course .ct .ip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);}
+
+  /* ---------- Languages ---------- */
+  .lang-list{display:flex;flex-direction:column;}
+  .lang{display:flex;justify-content:space-between;align-items:baseline;gap:28px;padding:18px 0;border-top:1px solid var(--line);}
+  .lname{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.2;}
+  .lnote{font-size:var(--label);color:var(--ink-faint);margin-top:6px;max-width:64ch;}
+  .llevel{font-size:var(--label);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);flex:none;}
+  @media (max-width:560px){.lang{flex-direction:column;gap:6px;}}
+
+  /* ---------- Hobbies ---------- */
+  .hobbies{display:flex;flex-wrap:wrap;gap:12px;}
+  .hobby{font-size:var(--fs);color:var(--ink);background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:10px 20px;}
+
+  /* ---------- Experience ---------- */
+  .xp-list{display:flex;flex-direction:column;}
+  .xp{padding:30px 0;border-top:1px solid var(--line);}
+  .xp:first-child{border-top:none;padding-top:4px;}
+  .xp-head{display:flex;gap:16px;align-items:center;}
+  .xp-logo{
+    width:46px;height:46px;border-radius:10px;flex:none;
+    border:1px solid var(--line-2);background:var(--bg-2);
+    display:grid;place-items:center;
+    font-family:var(--serif);font-style:italic;font-size:var(--label);
+    letter-spacing:.03em;color:var(--ink-faint);
+  }
+  .xp-co{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.15;}
+  .xp-co-meta{font-size:var(--label);color:var(--ink-faint);margin-top:3px;}
+  .xp-roles{margin-left:23px;padding-left:39px;}
+  .xp-roles.multi{border-left:1px solid var(--line);}
+  .role{padding-top:20px;}
+  .role-title{font-weight:600;font-size:var(--fs);color:var(--ink);}
+  .role-meta{font-size:var(--label);color:var(--ink-faint);margin-top:2px;}
+  .role-sub{font-style:italic;font-family:var(--serif);color:var(--ink-soft);font-size:var(--fs);margin:8px 0 0;}
+  .role ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .role li{position:relative;padding-left:20px;font-size:var(--fs);color:var(--ink-soft);line-height:1.55;}
+  .role li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .role p.desc{margin:12px 0 0;font-size:var(--fs);color:var(--ink-soft);max-width:72ch;}
+  .skills{margin:14px 0 0;font-size:var(--label);color:var(--ink-faint);line-height:1.55;max-width:72ch;}
+  .skills b{color:var(--ink-soft);font-weight:600;}
+
+  /* ---------- Research cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .card{
+    background:var(--bg);border:1px solid var(--line);border-radius:16px;
+    padding:26px;display:flex;flex-direction:column;gap:14px;
+    transition:transform .2s ease, box-shadow .25s ease, border-color .25s ease;
+    text-decoration:none;color:inherit;min-height:210px;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 24px 44px -28px rgba(0,0,0,.30);border-color:var(--line-2);}
+  .card .kicker{font-size:var(--label);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);}
+  .card h3{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.25;margin:0;}
+  .card p{margin:0;font-size:var(--fs);color:var(--ink-soft);}
+  .card .read{margin-top:auto;font-size:var(--fs);font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:7px;}
+  .card .read svg{width:15px;height:15px;transition:transform .2s ease;}
+  .card:hover .read svg{transform:translateX(4px);}
+
+  /* ---------- Leadership ---------- */
+  .lead-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .lead-item{
+    display:flex;gap:18px;align-items:flex-start;
+    padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--bg);
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .lead-item:hover{border-color:var(--line-2);background:#fff;}
+  .lead-item .num{
+    font-family:var(--serif);font-style:italic;font-size:var(--fs);color:var(--accent-ink);
+    flex:none;width:30px;
+  }
+  .lead-item h3{font-family:var(--serif);font-weight:500;font-size:21px;margin:0 0 5px;line-height:1.2;}
+  .lead-item p{margin:0;font-size:var(--fs);color:var(--ink-soft);}
+
+  /* ---------- Education ---------- */
+  .edu{
+    display:grid;grid-template-columns:1fr;gap:0;
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  }
+  .edu-row{display:grid;grid-template-columns:180px 1fr;gap:28px;padding:26px 30px;border-top:1px solid var(--line);align-items:baseline;}
+  .edu-row:first-child{border-top:none;}
+  .edu-row .yr{font-size:var(--fs);color:var(--ink-faint);font-weight:500;}
+  .edu-row h3{font-family:var(--serif);font-weight:500;font-size:21px;margin:0 0 4px;}
+  .edu-row .place{font-size:var(--fs);color:var(--ink);font-weight:600;}
+  .edu-row p{margin:8px 0 0;font-size:var(--fs);color:var(--ink-soft);}
+
+  /* school journey */
+  .journey{display:flex;flex-direction:column;border-left:1px solid var(--line);margin-left:14px;}
+  .jrow{position:relative;padding:18px 0 18px 34px;}
+  .jrow::before{content:"";position:absolute;left:-5px;top:24px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--line-2);}
+  .jrow .jgrade{font-size:var(--label);font-weight:600;letter-spacing:.04em;color:var(--accent-ink);text-transform:uppercase;}
+  .jrow h4{font-family:var(--serif);font-weight:500;font-size:var(--fs);margin:4px 0 2px;line-height:1.25;}
+  .jrow .jloc{font-size:var(--label);color:var(--ink-faint);}
+  .jrow .jnote{font-family:var(--serif);font-style:italic;font-size:var(--label);color:var(--ink-soft);margin:8px 0 0;line-height:1.5;max-width:64ch;}
+
+  /* ---------- Certificates ---------- */
+  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .cert-grid.more{grid-template-columns:repeat(3,1fr);}
+  .cert{display:flex;flex-direction:column;gap:12px;}
+  .cert image-slot{width:100%;aspect-ratio:1.4/1;display:block;border:1px solid var(--line-2);background:var(--bg-2);}
+  .cert .cap{font-size:var(--fs);color:var(--ink-soft);line-height:1.45;}
+  .cert .cap b{color:var(--ink);font-weight:600;display:block;font-family:var(--serif);font-size:var(--fs);}
+  .cert-note{
+    margin-top:26px;font-size:var(--label);color:var(--ink-faint);
+    display:flex;gap:10px;align-items:center;
+  }
+  .cert-note svg{width:16px;height:16px;color:var(--accent-ink);flex:none;}
+
+  /* references + featured certificate */
+  .ref-list{display:flex;flex-direction:column;margin-bottom:44px;}
+  .ref{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;padding:22px 0;border-top:1px solid var(--line);}
+  .ref:first-child{border-top:none;}
+  .ref h3{font-family:var(--serif);font-weight:500;font-size:21px;margin:0 0 4px;line-height:1.2;}
+  .ref .rmeta{font-size:var(--label);color:var(--ink-faint);}
+  .ref .rby{font-size:var(--label);color:var(--ink-soft);margin-top:8px;}
+  .ref .rlink{font-size:var(--label);font-weight:600;color:var(--ink);white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:3px;transition:border-color .2s ease;}
+  .ref .rlink:hover{border-color:var(--ink);}
+  .ref .rlink svg{width:14px;height:14px;}
+  .cert-feature{display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--bg-2);}
+  .cert-feature a.shot{display:block;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;background:#fff;line-height:0;}
+  .cert-feature img{width:100%;height:auto;display:block;}
+  .cf-body h3{font-family:var(--serif);font-weight:500;font-size:24px;margin:0 0 8px;line-height:1.2;}
+  .cf-body p{margin:0 0 18px;font-size:var(--fs);color:var(--ink-soft);max-width:46ch;}
+  .cert-more-label{font-size:var(--label);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:48px 0 16px;}
+  .cert-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;margin-bottom:8px;}
+  .gcert{display:flex;flex-direction:column;gap:14px;}
+  .gcert a.shot{display:flex;align-items:center;justify-content:center;height:clamp(260px,30vw,330px);border:1px solid var(--line-2);border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 14px 34px -20px rgba(0,0,0,.35);transition:transform .2s ease, box-shadow .25s ease;padding:10px;}
+  .gcert a.shot:hover{transform:translateY(-3px);box-shadow:0 22px 44px -22px rgba(0,0,0,.4);}
+  .gcert img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;}
+  .gcap{font-size:var(--label);color:var(--ink-soft);line-height:1.5;}
+  .gcap b{font-family:var(--serif);font-weight:500;font-size:var(--fs);color:var(--ink);display:block;margin-bottom:3px;}
+  .gview{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:var(--label);font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:2px;width:fit-content;transition:border-color .2s ease;}
+  .gview:hover{border-color:var(--ink);}
+  .gview svg{width:13px;height:13px;}
+  @media (max-width:680px){.cert-feature{grid-template-columns:1fr;}.cert-feature a.shot{max-width:280px;}}
+  @media (max-width:560px){.ref{flex-direction:column;gap:12px;}}
+
+  /* activity / document list */
+  .act-list{display:flex;flex-direction:column;margin-bottom:8px;}
+  .act{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:14px 0;border-top:1px solid var(--line);}
+  .act .at{font-size:var(--fs);color:var(--ink);}
+  .act .at .ay{color:var(--ink-faint);font-size:var(--label);margin-left:10px;white-space:nowrap;}
+  .act .alink{font-size:var(--label);font-weight:600;color:var(--ink);white-space:nowrap;flex:none;text-decoration:none;display:inline-flex;align-items:center;gap:5px;border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:border-color .2s ease;}
+  .act .alink:hover{border-color:var(--ink);}
+  .act .alink svg{width:13px;height:13px;}
+  @media (max-width:560px){.act{flex-direction:column;gap:6px;align-items:flex-start;}}
+
+  /* ---------- Contact ---------- */
+  .contact{background:var(--ink);color:var(--bg);border-top:none;}
+  .contact .eyebrow{color:rgba(255,255,255,.72);}
+  .contact .eyebrow::before{color:rgba(255,255,255,.45);}
+  .contact h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,6vw,68px);line-height:1.02;letter-spacing:-0.02em;margin:18px 0 0;}
+  .contact h2 em{font-style:italic;color:#FFFFFF;}
+  .contact-grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:40px;}
+  .contact-links{display:flex;flex-direction:column;gap:2px;}
+  .clink{
+    display:flex;align-items:center;gap:14px;
+    text-decoration:none;color:var(--bg);
+    padding:16px 0;border-top:1px solid rgba(255,255,255,.16);
+    font-size:var(--fs);transition:padding-left .25s ease, color .2s ease;
+  }
+  .clink:last-child{border-bottom:1px solid rgba(255,255,255,.16);}
+  .clink:hover{padding-left:10px;color:rgba(255,255,255,.7);}
+  .clink .lab{font-size:var(--label);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);width:90px;flex:none;}
+  .clink .val{font-weight:500;}
+  .clink .arr{margin-left:auto;opacity:0;transition:opacity .2s ease, transform .2s ease;}
+  .clink:hover .arr{opacity:1;transform:translateX(4px);}
+  .clink svg{width:18px;height:18px;}
+  .footer-note{
+    margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:var(--label);color:rgba(255,255,255,.5);
+  }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}html{scroll-behavior:auto;}}
+
+  /* ---------- Print (save as PDF / CV) ---------- */
+  @media print{
+    @page{margin:14mm;}
+    html{scroll-behavior:auto;}
+    body{background:#fff;font-size:11pt;line-height:1.45;}
+    header.nav,.nav-toggle,.hero-actions,.portrait-tag,.portrait-frame,.cert-note{display:none !important;}
+    .reveal{opacity:1 !important;transform:none !important;}
+    .section{padding-block:18px !important;border-top:1px solid #ddd;break-inside:avoid;}
+    .hero{padding:0 0 16px !important;}
+    .hero h1{font-size:34pt !important;}
+    .section-head h2{font-size:18pt !important;}
+    .pillars,.cards,.cert-gallery,.lead-grid,.ri-grid{break-inside:avoid;}
+    .xp,.ref,.act,.course,.lead-item,.cert-feature,.gcert{break-inside:avoid;}
+    a{color:#000 !important;text-decoration:none !important;}
+    .contact{background:#fff !important;color:#000 !important;}
+    .contact .clink,.contact h2,.contact .eyebrow{color:#000 !important;}
+    .clink{border-color:#ccc !important;}
+    .footer-note{color:#555 !important;border-color:#ccc !important;}
+    .cert-gallery a.shot{box-shadow:none !important;}
+    img{max-width:100% !important;}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:40px;}
+    .portrait-wrap{justify-self:start;max-width:320px;order:-1;}
+    .pillars{grid-template-columns:1fr;}
+    .cards{grid-template-columns:1fr;}
+    .cert-grid{grid-template-columns:repeat(2,1fr);}
+    .lead-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:1180px){
+    .nav-links{
+      position:fixed;inset:64px 12px auto 12px;
+      flex-direction:column;align-items:stretch;gap:4px;
+      background:var(--bg);border:1px solid var(--line);border-radius:16px;
+      padding:10px;box-shadow:0 24px 48px -24px rgba(0,0,0,.30);
+      transform:scale(.97);opacity:0;pointer-events:none;transition:.2s ease;transform-origin:top right;
+    }
+    .nav-links.open{transform:none;opacity:1;pointer-events:auto;}
+    .nav-links a{padding:11px 14px;font-size:var(--fs);}
+    .nav-toggle{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:40px;height:40px;border-radius:10px;border:1px solid var(--line-2);
+      background:var(--bg);cursor:pointer;
+    }
+    .nav-toggle svg{width:20px;height:20px;}
+    .nav-cta{display:none;}
+  }
+  @media (max-width:560px){
+    .xp-roles{margin-left:0;padding-left:0;}
+    .xp-roles.multi{margin-left:0;padding-left:18px;}
+    .edu-row{grid-template-columns:1fr;gap:6px;}
+    .cert-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body style="font-family: Newsreader; background-color: rgba(214, 248, 235, 0.333); font-size: 17px">
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand"><span class="dot"></span>Bilal Rehman</a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#interests">Interests</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#leadership">Community</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#languages">Languages</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#hobbies">Hobbies</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow" data-num="">Microbiologist · Peshawar, Pakistan</p>
+      <h1>Bilal<br>Rehman</h1>
+      <p class="role">A microbiologist driven by a passion for the life sciences — turning lab work, research and community outreach into better public-health outcomes.</p>
+      <div class="meta">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 3h8"/></svg>Microbiology &amp; Public Health</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Peshawar, Pakistan</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Get in touch
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#experience" class="btn btn-ghost">View experience</a>
+      </div>
+    </div>
+    <div class="portrait-wrap">
+      <span class="portrait-frame"></span>
+      <img class="headshot" src="certs/headshot.jpg" alt="Bilal Rehman — microbiologist" />
+      <span class="portrait-tag">Hello — I'm Bilal</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section wrap" id="about">
+  <div class="section-head reveal">
+    <p class="eyebrow" data-num="01">About</p>
+    <h2>Curious about the unseen world — and what it means for human health.</h2>
+  </div>
+  <p class="lead reveal">Bilal Rehman is a microbiologist with a deep passion for the life sciences. He brings hands-on experience across research, laboratory work and community outreach, and is dedicated to improving public-health outcomes through scientific research and education. From culturing bacteria to running awareness campaigns, his work connects the bench to the people it serves.</p>
+</section>
+
+<!-- ============ RESEARCH INTERESTS ============ -->
+<section class="section wrap" id="interests">
+  <div class="section-head reveal">
+    <p class="eyebrow" data-num="02">Research interests</p>
+    <h2>The questions I like to work on.</h2>
+  </div>
+  <div class="ri-grid reveal">
+    <div class="ri"><h3>Cancer microbiology</h3><p>The role of <em>Fusobacterium nucleatum</em> and the microbiome in oral squamous cell carcinoma (OSCC).</p></div>
+    <div class="ri"><h3>Antimicrobial resistance</h3><p>Tracking resistant organisms such as <em>Pseudomonas aeruginosa</em> in everyday environments.</p></div>
+    <div class="ri"><h3>Infectious disease &amp; outbreaks</h3><p>Epidemiology and prevention — from conjunctivitis and malaria to COVID-19.</p></div>
+    <div class="ri"><h3>Vaccinology</h3><p>Vaccine research and quality assurance, including Foot &amp; Mouth Disease.</p></div>
+    <div class="ri"><h3>Cell &amp; tissue models</h3><p>Mammalian cell culture, cryopreservation and histopathology for translational research.</p></div>
+    <div class="ri"><h3>Science communication</h3><p>Making research accessible and turning it into better public-health outcomes.</p></div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section wrap" id="experience">
+  <div class="section-head reveal">
+    <p class="eyebrow" data-num="03">Experience</p>
+    <h2>Roles across research, clinics &amp; classrooms.</h2>
+  </div>
+  <div class="xp-list reveal">
+
+    <!-- NIH -->
+    <div class="xp">
+      <div class="xp-head">
+        <div class="xp-logo">NIH</div>
+        <div>
+          <div class="xp-co">National Institutes of Health, Pakistan</div>
+          <div class="xp-co-meta">Internship</div>
+        </div>
+      </div>
+      <div class="xp-roles">
+        <div class="role">
+          <div class="role-title">Intern</div>
+          <div class="role-meta">Feb 2026 – Mar 2026 · 2 mos · Islāmābād, Pakistan · On-site</div>
+          <ul>
+            <li>Gained hands-on experience in histopathology techniques and tissue sample processing.</li>
+            <li>Performed mouse handling and basic animal-model procedures under supervision.</li>
+            <li>Worked within a national research institute, supporting laboratory protocols and documentation.</li>
+          </ul>
+          <p class="skills"><b>Skills</b> — Mouse Handling · Histopathology · Tissue Processing · Slide Preparation · Animal Ethics &amp; Welfare · Laboratory Safety (GLP) · Small Mammal Dosing · Necropsy &amp; Tissue Sampling · Microtome</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PML 2025 (multi-role) -->
+    <div class="xp">
+      <div class="xp-head">
+        <div class="xp-logo">PML</div>
+        <div>
+          <div class="xp-co">Precision Medicine Lab</div>
+          <div class="xp-co-meta">Full-time · 8 mos · On-site</div>
+        </div>
+      </div>
+      <div class="xp-roles multi">
+        <div class="role">
+          <div class="role-title">Team Lead — PML Juniors</div>
+          <div class="role-meta">Aug 2025 – Nov 2025 · 4 mos</div>
+          <ul>
+            <li>Led coordination of the PML Juniors outreach program — lab tours, workshops and student-facing science communication.</li>
+            <li>Represented the lab at major public science events: exhibited "Cells &amp; Models" and the Biorepository at the Lahore Science Mela 2025 (thousands of visitors, from schoolchildren to PhD researchers), KUST-Kohat's international biotechnology conference, and several medical colleges (KGMC, KMC, PMC).</li>
+            <li>Facilitated and scored selection conferences for the 2025 summer internship and elective intake.</li>
+            <li>Co-created content and presented team ideas in 24-hour "NeoHack" innovation challenges on dengue and beta thalassemia.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <div class="role-title">Instructor — PML Juniors</div>
+          <div class="role-meta">Jul 2025 – Nov 2025 · 5 mos</div>
+          <ul>
+            <li>Designed and delivered hands-on science sessions introducing students to real laboratory work and research environments.</li>
+            <li>Led a team coordinating outreach activities, lab tours and student-focused science communication.</li>
+            <li>Mentored younger participants, fostering curiosity and practical scientific skills beyond the classroom.</li>
+          </ul>
+          <p class="skills"><b>Skills</b> — Science Communication · Communication Skills · Science Outreach · Lab Tour</p>
+        </div>
+        <div class="role">
+          <div class="role-title">Research Assistant — I</div>
+          <div class="role-meta">Apr 2025 – Nov 2025 · 8 mos · Peshawar, Khyber Pakhtunkhwa, Pakistan</div>
+          <ul>
+            <li>Proposed and developed an independent research project on <em>Fusobacterium nucleatum</em> in oral squamous cell carcinoma (OSCC), with a comprehensive literature review on its microbiology, sources and isolation protocols.</li>
+            <li>Authoring a literature-review paper synthesizing this research, and designed a bacterial identification algorithm in consultation with the PI.</li>
+            <li>Presented project progress regularly in lab biology meetings and sourced anaerobic culture materials through the lab's procurement process.</li>
+            <li>Supported cell-culture operations alongside senior staff: media preparation and changes, reviving cell lines, routine observation and inventory under aseptic conditions.</li>
+            <li>Kept daily wet-lab logs and contributed to lab maintenance, including deep-cleaning routines and Good Laboratory Practice (GLP) compliance.</li>
+            <li>Engaged with the lab's research culture through journal reading, AACR (American Association for Cancer Research) sessions, and oral-cancer project meetings.</li>
+            <li>Mentored summer interns and elective students — both mentees earned distinctions and presented their projects to faculty and the PI.</li>
+            <li>Delivered a lightning talk to summer interns and electives, and facilitated/scored lab selection conferences for the 2025 intake.</li>
+            <li>Represented the lab at major public science events (Lahore Science Mela 2025, KUST-Kohat biotech conference, and KGMC/KMC/PMC).</li>
+            <li>Co-created content and presented team ideas in rapid 24-hour "NeoHack" challenges on dengue and beta thalassemia.</li>
+          </ul>
+          <p class="skills"><b>Skills</b> — Cryopreservation · Mammalian Cell Culture · Bacterial Cell Culture · Science Communication · Aseptic Technique · Standard Operating Procedures (SOPs) · Mentorship &amp; Training · Project Management</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMSATS -->
+    <div class="xp">
+      <div class="xp-head">
+        <div class="xp-logo">CUI</div>
+        <div>
+          <div class="xp-co">COMSATS University Islamabad</div>
+          <div class="xp-co-meta">Full-time</div>
+        </div>
+      </div>
+      <div class="xp-roles">
+        <div class="role">
+          <div class="role-title">Research Assistant</div>
+          <div class="role-meta">Aug 2024 – Mar 2025 · 8 mos · Remote</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PML 2024 internship -->
+    <div class="xp">
+      <div class="xp-head">
+        <div class="xp-logo">PML</div>
+        <div>
+          <div class="xp-co">Precision Medicine Lab</div>
+          <div class="xp-co-meta">Internship</div>
+        </div>
+      </div>
+      <div class="xp-roles">
+        <div class="role">
+          <div class="role-title">Research Intern</div>
+          <div class="role-meta">Feb 2024 – Jun 2024 · 5 mos · Peshawar, Khyber Pakhtunkhwa, Pakistan · On-site</div>
+          <p class="role-sub">Cells and Models Research Internship</p>
+          <ul>
+            <li>Completed 600+ hours of supervised research experience in the Cells and Models program.</li>
+            <li>Gained foundational hands-on experience in mammalian cell culture and aseptic technique.</li>
+            <li>Contributed to ongoing lab research while developing attention to detail and lab discipline.</li>
+          </ul>
+          <p class="skills"><b>Skills</b> — Attention to Detail · Cell Culture · Cell Culture Media · Pipetting · Cryopreservation · Literature Reviews · Light Microscopy</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- KTH -->
+    <div class="xp">
+      <div class="xp-head">
+        <div class="xp-logo">KTH</div>
+        <div>
+          <div class="xp-co">Khyber Teaching Hospital, Peshawar (MTI-KTH)</div>
+          <div class="xp-co-meta">Internship</div>
+        </div>
+      </div>
+      <div class="xp-roles">
+        <div class="role">
+          <div class="role-title">Intern</div>
+          <div class="role-meta">Apr 2023 – Aug 2023 · 5 mos · Peshawar District, Khyber Pakhtunkhwa, Pakistan · On-site</div>
+          <ul>
+            <li>Completed 660 hours supporting COVID-19 sample collection and processing during active pandemic response.</li>
+            <li>Performed meticulous data entry and record-keeping for patient and sample tracking.</li>
+            <li>Maintained a sterile laboratory environment in line with Good Laboratory Practice (GLP).</li>
+          </ul>
+          <p class="skills"><b>Skills</b> — Good Laboratory Practice (GLP) · Data Entry · COVID-19 Sample Collection · Personal Protective Equipment (PPE)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FMD -->
+    <div class="xp">
+      <div class="xp-head">
+        <div class="xp-logo">FMD</div>
+        <div>
+          <div class="xp-co">Foot &amp; Mouth Disease Vaccine Research Center, VRI Peshawar</div>
+          <div class="xp-co-meta">Internship</div>
+        </div>
+      </div>
+      <div class="xp-roles">
+        <div class="role">
+          <div class="role-title">Intern</div>
+          <div class="role-meta">Sep 2022 – Jan 2023 · 5 mos · Peshawar, Khyber Pakhtunkhwa, Pakistan · On-site</div>
+          <p class="desc">Completed 425 hours at the FMD Vaccine Research Center, VRI Peshawar (Sep 2022 – Jan 2023). Gained significant experience in quality-assurance protocols, alongside practical skills in bacterial media preparation, gram staining and microscopy.</p>
+          <p class="skills"><b>Skills</b> — Media Preparation · Gram Staining · Microscopy · Quality Assurance</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hult Prize -->
+    <div class="xp">
+      <div class="xp-head">
+        <div class="xp-logo">HP</div>
+        <div>
+          <div class="xp-co">Hult Prize — University of Peshawar</div>
+          <div class="xp-co-meta">Leadership</div>
+        </div>
+      </div>
+      <div class="xp-roles">
+        <div class="role">
+          <div class="role-title">Associate Campus Director</div>
+          <div class="role-meta">Sep 2021 – Mar 2022 · 7 mos</div>
+          <p class="skills"><b>Skills</b> — Leadership · Teamwork · Problem Solving · Management · Communication · Oral Communication</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Teacher -->
+    <div class="xp">
+      <div class="xp-head">
+        <div class="xp-logo">IPS</div>
+        <div>
+          <div class="xp-co">Islamia Public High School, Bagzai</div>
+          <div class="xp-co-meta">Full-time</div>
+        </div>
+      </div>
+      <div class="xp-roles">
+        <div class="role">
+          <div class="role-title">Primary School Teacher</div>
+          <div class="role-meta">Aug 2016 – Aug 2018 · 2 yrs 1 mo · Kurram District, Khyber Pakhtunkhwa, Pakistan · On-site</div>
+          <p class="desc">Guided young learners (grades 1–5) across Science, Mathematics, English, English Grammar, Urdu and Social Studies — focused on making learning fun and accessible while building strong foundations in early education and child development.</p>
+          <p class="skills"><b>Skills</b> — Science Education · Teaching</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section class="section wrap" id="research">
+  <div class="section-head reveal">
+    <p class="eyebrow" data-num="04">Microbial mysteries</p>
+    <h2>Writing on disease &amp; health.</h2>
+    <p class="lead">Short articles where I unpack outbreaks, treatments and the microbes behind them.</p>
+  </div>
+  <div class="cards reveal">
+    <a href="https://sites.google.com/view/iambilalrehman/microbial-mysteries-disease-and-health/nationwide-pink-eye-outbreak-in-pakistan" class="card" target="_blank" rel="noopener">
+      <span class="kicker">Outbreak</span>
+      <h3>Nationwide Pink Eye Outbreak in Pakistan</h3>
+      <p>Tracking the spread, causes and prevention of the conjunctivitis surge.</p>
+      <span class="read">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+    </a>
+    <a href="https://sites.google.com/view/iambilalrehman/microbial-mysteries-disease-and-health/advancements-and-challenges-in-the-fight-against-malaria" class="card" target="_blank" rel="noopener">
+      <span class="kicker">Treatment</span>
+      <h3>Advancements &amp; Challenges in the Fight Against Malaria</h3>
+      <p>Where malaria research stands today — and the hurdles that remain.</p>
+      <span class="read">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+    </a>
+    <a href="https://sites.google.com/view/iambilalrehman/microbial-mysteries-disease-and-health/hunting-pseudomonas-aeruginosa-in-everyday-places-what-we-found-about-anti" class="card" target="_blank" rel="noopener">
+      <span class="kicker">Field study</span>
+      <h3>Hunting <em>Pseudomonas aeruginosa</em> in Everyday Places</h3>
+      <p>What we found about antibiotic resistance in the world around us.</p>
+      <span class="read">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+    </a>
+  </div>
+
+  <div class="reveal" style="margin-top:52px;">
+    <p class="cert-more-label" style="margin-top:0;">Posters &amp; presentations</p>
+    <div class="ref-list" style="margin-bottom:0;">
+      <div class="ref">
+        <div>
+          <h3>A Microelectrode-Based Circuit Design for Bioelectric Signals Detection</h3>
+          <div class="rmeta">Research poster · Precision Medicine Lab</div>
+          <div class="rby">Inciya Shoaib, Bilal Rehman, Faisal F. Khan</div>
+        </div>
+        <a class="rlink" href="docs/Research-posters.pdf#page=1" target="_blank" rel="noopener">View poster
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <div class="ref">
+        <div>
+          <h3>Rediscovering Drugs to Inhibit Microbiota-Induced Chemoresistance in PDAC</h3>
+          <div class="rmeta">Research poster · CECOS–RMI Precision Medicine Lab (Elective)</div>
+          <div class="rby">Hayyaan Anwar, Bilal Rehman, Faisal F. Khan</div>
+        </div>
+        <a class="rlink" href="docs/Research-posters.pdf#page=2" target="_blank" rel="noopener">View poster
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+      <div class="ref">
+        <div>
+          <h3>Poster presentation certificates</h3>
+          <div class="rmeta">Conference poster presentations</div>
+        </div>
+        <span style="display:flex;gap:16px;flex:none;">
+          <a class="rlink" href="docs/cert-poster-presentation-2022.pdf" target="_blank" rel="noopener">2022
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+          <a class="rlink" href="docs/cert-poster-presentation-2023.pdf" target="_blank" rel="noopener">2023
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEADERSHIP & COMMUNITY ============ -->
+<section class="section wrap" id="leadership">
+  <div class="section-head reveal">
+    <p class="eyebrow" data-num="05">Leadership &amp; community</p>
+    <h2>Science in service of people.</h2>
+  </div>
+  <div class="lead-grid reveal">
+    <div class="lead-item"><span class="num">01</span><div><h3>Step Up for Help Welfare Society</h3><p>Community welfare initiatives supporting those in need.</p></div></div>
+    <div class="lead-item"><span class="num">02</span><div><h3>Youth Blood Heroes</h3><p>Mobilising young volunteers to drive blood donation and save lives.</p></div></div>
+    <div class="lead-item"><span class="num">03</span><div><h3>Hult Prize</h3><p>Participating in the global student competition for social entrepreneurship.</p></div></div>
+    <div class="lead-item"><span class="num">04</span><div><h3>DIY Incubator</h3><p>Building a low-cost incubator to make microbiology more accessible.</p></div></div>
+    <div class="lead-item"><span class="num">05</span><div><h3>COVID-19 Awareness</h3><p>Public campaigns and sample collection during the pandemic.</p></div></div>
+    <div class="lead-item"><span class="num">06</span><div><h3>Kitab Dost &amp; Model Presentation</h3><p>Promoting reading and science education among young learners.</p></div></div>
+  </div>
+</section>
+
+<!-- ============ EXTRACURRICULAR & TRAINING ============ -->
+<section class="section wrap" id="activities">
+  <div class="section-head reveal">
+    <p class="eyebrow" data-num="06">Extracurricular &amp; training</p>
+    <h2>Workshops, seminars &amp; service.</h2>
+    <p class="lead">Certificates from training, conferences and community work — click any to view.</p>
+  </div>
+
+  <p class="cert-more-label reveal" style="margin-top:0;">Workshops &amp; training</p>
+  <div class="act-list reveal">
+    <div class="act"><span class="at">Research Methodology Workshop<span class="ay">Nov 2019</span></span><a class="alink" href="docs/cert-research-methodology-2019.pdf" target="_blank" rel="noopener">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+    <div class="act"><span class="at">Capacity-Building Workshop<span class="ay">Jan 2025</span></span><a class="alink" href="docs/cert-capacity-building-2025.pdf" target="_blank" rel="noopener">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+    <div class="act"><span class="at">Mendeley Reference-Management Workshop</span><a class="alink" href="docs/cert-mendeley.pdf" target="_blank" rel="noopener">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+    <div class="act"><span class="at">Darwin International Workshop<span class="ay">2020</span></span><a class="alink" href="docs/cert-darwin-2020.pdf" target="_blank" rel="noopener">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+    <div class="act"><span class="at">Computer Skills — MS Word</span><a class="alink" href="docs/cert-ms-word.pdf" target="_blank" rel="noopener">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+  </div>
+
+  <p class="cert-more-label reveal">Community, awareness &amp; leadership</p>
+  <div class="act-list reveal">
+    <div class="act"><span class="at">Hult Prize — Associate Campus Director<span class="ay">2022</span></span><a class="alink" href="docs/cert-hult-prize-2022.pdf" target="_blank" rel="noopener">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+    <div class="act"><span class="at">COVID-19 Awareness Campaign<span class="ay">Mar 2020</span></span><a class="alink" href="docs/cert-covid-awareness-2020.pdf" target="_blank" rel="noopener">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+    <div class="act"><span class="at">One-Day Mobilise Project<span class="ay">Apr 2019</span></span><a class="alink" href="docs/cert-mobilise-2019.pdf" target="_blank" rel="noopener">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+    <div class="act"><span class="at">Mental-Health Awareness Seminar<span class="ay">May 2019</span></span><a class="alink" href="docs/cert-mental-health-2019.pdf" target="_blank" rel="noopener">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+    <div class="act"><span class="at">Community Resilience Activity</span><a class="alink" href="docs/cert-community-resilience.pdf" target="_blank" rel="noopener">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+    <div class="act"><span class="at">Community Work</span><a class="alink" href="docs/cert-community-work.pdf" target="_blank" rel="noopener">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+    <div class="act"><span class="at">Social Work</span><a class="alink" href="docs/cert-social-work.pdf" target="_blank" rel="noopener">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section class="section wrap" id="education">
+  <div class="section-head reveal">
+    <p class="eyebrow" data-num="07">Education</p>
+    <h2>Academic foundation.</h2>
+  </div>
+  <div class="xp-list reveal">
+
+    <!-- Padova -->
+    <div class="xp">
+      <div class="xp-head">
+        <div class="xp-logo">UNIPD</div>
+        <div>
+          <div class="xp-co">Università degli Studi di Padova</div>
+          <div class="xp-co-meta">Padua, Italy</div>
+        </div>
+      </div>
+      <div class="xp-roles">
+        <div class="role">
+          <div class="role-title">Master of Science (MSc) — Biotechnologies for Food Science</div>
+          <div class="role-meta">Oct 2023 – Feb 2024</div>
+          <p class="desc">Awarded a fully funded MSc scholarship at the University of Padova; first semester completed remotely before visa constraints.</p>
+          <p class="skills"><b>Skills</b> — Communication Skills</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- University of Peshawar -->
+    <div class="xp">
+      <div class="xp-head">
+        <div class="xp-logo">UOP</div>
+        <div>
+          <div class="xp-co">University of Peshawar</div>
+          <div class="xp-co-meta">Peshawar, Pakistan</div>
+        </div>
+      </div>
+      <div class="xp-roles">
+        <div class="role">
+          <div class="role-title">Bachelor of Science (BS) — Microbiology</div>
+          <div class="role-meta">Sep 2018 – Sep 2022</div>
+          <p class="desc">Presented a model on technology-mediated disaster risk reduction at the Mobilise Expo — placed 3rd.</p>
+          <p class="skills"><b>Activities &amp; societies</b> — Youth Blood Heroes · Step Up Welfare Society · Mobilise Expo (Disaster / Climate) · Young Scientist Union · UNHCR Art Contest · Darwin Intl. Conference 2020 &amp; 2021 · Psychiatric Awareness · Research Methodology · COVID-19 Campaign · Hult Prize OnCampus · Kitab Dost Ambassador · UMR Peshawar Medical College 2022</p>
+          <p class="skills"><b>Skills</b> — Report Writing · Organization Skills · Data Analysis · Management · Microsoft PowerPoint · Teamwork · Media Preparation · Oral Communication · Data Collection · Pipetting · Data Entry · Leadership · Microsoft Word · Microscopy · Scientific Writing</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edwardes College -->
+    <div class="xp">
+      <div class="xp-head">
+        <div class="xp-logo">ECP</div>
+        <div>
+          <div class="xp-co">Edwardes College, Peshawar</div>
+          <div class="xp-co-meta">Peshawar, Pakistan</div>
+        </div>
+      </div>
+      <div class="xp-roles">
+        <div class="role">
+          <div class="role-title">HSSC — Intermediate</div>
+          <p class="skills"><b>Activities &amp; societies</b> — Art &amp; Culture Society · Sports Society · SWAG Society</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Peshawar Public School -->
+    <div class="xp">
+      <div class="xp-head">
+        <div class="xp-logo">PPS</div>
+        <div>
+          <div class="xp-co">Peshawar Public School &amp; College, Warsak Road</div>
+          <div class="xp-co-meta">Peshawar, Pakistan</div>
+        </div>
+      </div>
+      <div class="xp-roles">
+        <div class="role">
+          <div class="role-title">SSC (Matriculation) — Science · Class 7–10</div>
+          <ul>
+            <li>House Leader (Qadir House) and class monitor.</li>
+            <li>1st place in the parade competition; class topper in 8th grade.</li>
+            <li>Recognised for a home biology project on monocot &amp; dicot plants.</li>
+            <li>Performed as a naatkhwan on annual days and took part in the Pak-Turk Math Olympiad and various galas / expos.</li>
+          </ul>
+          <p class="skills"><b>Skills</b> — Computer Science · Microsoft Word · Teamwork · Oral Communication</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Early schooling journey -->
+    <div class="xp">
+      <div class="xp-head">
+        <div class="xp-logo">—</div>
+        <div>
+          <div class="xp-co">Early schooling</div>
+          <div class="xp-co-meta">Nursery – Class 6 · Kurram &amp; Peshawar</div>
+        </div>
+      </div>
+      <div class="xp-roles">
+        <div class="journey">
+          <div class="jrow">
+            <div class="jgrade">Class 6</div>
+            <h4>Islamic Model School</h4>
+            <div class="jloc">Phase 6, Hayatabad, Peshawar</div>
+            <p class="jnote">Awarded Student of the Year.</p>
+          </div>
+          <div class="jrow">
+            <div class="jgrade">Class 5</div>
+            <h4>Islamia Public High School, Bagzai</h4>
+            <div class="jloc">Lower Kurram</div>
+            <p class="jnote">The same school I would later return to as a teacher. It was destroyed by extremists in 2008 and rebuilt several years later.</p>
+          </div>
+          <div class="jrow">
+            <div class="jgrade">Class 3 – 4</div>
+            <h4>Kurram Children Academy (KCA), Alizai</h4>
+            <div class="jloc">Lower Kurram</div>
+            <p class="jnote">Left amid the sectarian conflict in Kurram.</p>
+          </div>
+          <div class="jrow">
+            <div class="jgrade">Prep – Class 2</div>
+            <h4>Sir Syed Public High School, Alizai</h4>
+            <div class="jloc">Kurram</div>
+          </div>
+          <div class="jrow">
+            <div class="jgrade">Nursery</div>
+            <h4>Govt Girls Primary School, Bararri Bagzai</h4>
+            <div class="jloc">Lower Kurram</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ COURSES ============ -->
+<section class="section wrap" id="courses">
+  <div class="section-head reveal">
+    <p class="eyebrow" data-num="08">Online courses</p>
+    <h2>Always learning.</h2>
+    <p class="lead">Completed courses from leading universities, via Coursera.</p>
+  </div>
+  <div class="course-list reveal">
+    <a class="course" href="https://www.coursera.org/account/accomplishments/verify/RET9GQ6R9BL2" target="_blank" rel="noopener"><span class="ct">Stories of Infection</span><span class="cu">Stanford University · Dec 2022 <span class="cv">View certificate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></span></a>
+    <a class="course" href="https://www.coursera.org/account/accomplishments/verify/G8Z5K7RZPMMP" target="_blank" rel="noopener"><span class="ct">Fundamentals of Immunology: Innate Immunity &amp; B-Cell Function</span><span class="cu">Rice University · Dec 2022 <span class="cv">View certificate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></span></a>
+    <a class="course" href="https://www.coursera.org/account/accomplishments/verify/JSTLG7XYLSRD" target="_blank" rel="noopener"><span class="ct">Essentials of Global Health</span><span class="cu">Yale University · Nov 2022 <span class="cv">View certificate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></span></a>
+    <a class="course" href="https://www.coursera.org/account/accomplishments/verify/QKY5LP6V8JFN" target="_blank" rel="noopener"><span class="ct">Introduction to Food and Health</span><span class="cu">Stanford University · Nov 2022 <span class="cv">View certificate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></span></a>
+    <a class="course" href="https://www.coursera.org/account/accomplishments/verify/KCUQR5CQK3S6" target="_blank" rel="noopener"><span class="ct">Chemicals and Health</span><span class="cu">Johns Hopkins University · Oct 2022 <span class="cv">View certificate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></span></a>
+    <a class="course" href="https://www.coursera.org/account/accomplishments/verify/4GVNCBE46DSB" target="_blank" rel="noopener"><span class="ct">Introduction to the Biology of Cancer</span><span class="cu">Johns Hopkins University · Oct 2022 <span class="cv">View certificate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></span></a>
+    <a class="course" href="https://www.coursera.org/account/accomplishments/verify/CHFUWUKPSZ2A" target="_blank" rel="noopener"><span class="ct">Introduction to Healthcare</span><span class="cu">Stanford University · Oct 2022 <span class="cv">View certificate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></span></a>
+    <a class="course" href="https://www.coursera.org/account/accomplishments/verify/HCQD2EP9P63A" target="_blank" rel="noopener"><span class="ct">The People, Power, and Pride of Public Health</span><span class="cu">Johns Hopkins University · Oct 2022 <span class="cv">View certificate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></span></a>
+    <a class="course" href="https://www.coursera.org/account/accomplishments/verify/T3CGXD7T6B5G" target="_blank" rel="noopener"><span class="ct">How to Write and Publish a Scientific Paper</span><span class="cu">École Polytechnique · Sep 2022 <span class="cv">View certificate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></span></a>
+    <a class="course" href="https://www.coursera.org/account/accomplishments/verify/3GN269YKQMTW" target="_blank" rel="noopener"><span class="ct">Epidemiology: The Basic Science of Public Health</span><span class="cu">UNC Chapel Hill · Sep 2022 <span class="cv">View certificate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></span></a>
+    <a class="course" href="https://www.coursera.org/account/accomplishments/verify/X33A3ECGNKZ7" target="_blank" rel="noopener"><span class="ct">Bacteria and Chronic Infections</span><span class="cu">University of Copenhagen · Sep 2022 <span class="cv">View certificate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></span></a>
+  </div>
+
+  <p class="cert-more-label reveal">In progress</p>
+  <div class="course-list reveal">
+    <div class="course"><span class="ct">Bacterial Bioinformatics <span class="ip">3% · in progress</span></span><span class="cu">University of Virginia · Est. Jun 2026</span></div>
+    <div class="course"><span class="ct">Whole Genome Sequencing of Bacterial Genomes — Tools &amp; Applications <span class="ip">in progress</span></span><span class="cu">Technical University of Denmark (DTU) · Est. Jul 2026</span></div>
+  </div>
+</section>
+
+<!-- ============ LANGUAGES ============ -->
+<section class="section wrap" id="languages">
+  <div class="section-head reveal">
+    <p class="eyebrow" data-num="09">Languages</p>
+    <h2>How I communicate.</h2>
+  </div>
+  <div class="lang-list reveal">
+    <div class="lang">
+      <div><div class="lname">Pashto</div></div>
+      <div class="llevel">Native</div>
+    </div>
+    <div class="lang">
+      <div><div class="lname">Urdu</div></div>
+      <div class="llevel">Native</div>
+    </div>
+    <div class="lang">
+      <div>
+        <div class="lname">English</div>
+        <div class="lnote">Entire education in English · IELTS overall 6.5 (Listening 6.0 · Reading 6.0 · Writing 6.0 · Speaking 7.0)</div>
+      </div>
+      <div class="llevel">Fluent</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATES ============ -->
+<section class="section wrap" id="certificates">
+  <div class="section-head reveal">
+    <p class="eyebrow" data-num="10">Certificates &amp; experience</p>
+    <h2>Verified along the way.</h2>
+    <p class="lead">Scanned internship certificates and signed experience letters — click any to view the original.</p>
+  </div>
+
+  <p class="cert-more-label reveal" style="margin-top:0;">Internship certificates</p>
+  <div class="cert-gallery reveal">
+    <div class="gcert">
+      <a class="shot" href="certs/nih-certificate.jpg" target="_blank" rel="noopener"><img src="certs/nih-certificate.jpg" alt="NIH internship certificate — Bilal Rehman" loading="lazy" /></a>
+      <div class="gcap"><b>National Institute of Health, Islamabad</b>Internship · Veterinary &amp; Farms Management · 2026<a class="gview" href="certs/nih-certificate.jpg" target="_blank" rel="noopener">View full scan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+    </div>
+    <div class="gcert">
+      <a class="shot" href="certs/pml-certificate.jpg" target="_blank" rel="noopener"><img src="certs/pml-certificate.jpg" alt="Precision Medicine Lab internship certificate — Bilal Rehman" loading="lazy" /></a>
+      <div class="gcap"><b>Precision Medicine Lab</b>Research Internship · Cells &amp; Models · 2024<a class="gview" href="certs/pml-certificate.jpg" target="_blank" rel="noopener">View full scan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+    </div>
+    <div class="gcert">
+      <a class="shot" href="certs/fmd-certificate.jpg" target="_blank" rel="noopener"><img src="certs/fmd-certificate.jpg" alt="FMD Vaccine Research Centre internship certificate — Bilal Rehman" loading="lazy" /></a>
+      <div class="gcap"><b>FMD Vaccine Research Centre</b>Internship · VRI Peshawar · 2022–23<a class="gview" href="certs/fmd-certificate.jpg" target="_blank" rel="noopener">View full scan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+    </div>
+    <div class="gcert">
+      <a class="shot" href="docs/Reference-letters-and-certificates.pdf#page=4" target="_blank" rel="noopener"><img src="certs/kth-certificate.jpg" alt="Khyber Teaching Hospital internship certificate — Bilal Rehman" loading="lazy" /></a>
+      <div class="gcap"><b>Khyber Teaching Hospital (MTI-KTH)</b>Internship · Public Health Laboratory · 2023<a class="gview" href="docs/Reference-letters-and-certificates.pdf#page=4" target="_blank" rel="noopener">View letter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+    </div>
+  </div>
+
+  <p class="cert-more-label reveal">Experience letters</p>
+  <div class="ref-list reveal">
+    <div class="ref">
+      <div>
+        <h3>Precision Medicine Lab</h3>
+        <div class="rmeta">Research Assistant I · Apr 2025 – Nov 2025</div>
+        <div class="rby">Signed by Faisal Khan, DPhil (Oxford), Director &amp; PI</div>
+      </div>
+      <a class="rlink" href="docs/Reference-letters-and-certificates.pdf#page=1" target="_blank" rel="noopener">View PDF
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    </div>
+    <div class="ref">
+      <div>
+        <h3>COMSATS University Islamabad</h3>
+        <div class="rmeta">Research Assistant (Remote) · Aug 2024 – Mar 2025</div>
+        <div class="rby">Signed by Dr. Muhammad Jawad Khan, PhD, Tenured Associate Professor</div>
+      </div>
+      <a class="rlink" href="docs/Reference-letters-and-certificates.pdf#page=2" target="_blank" rel="noopener">View PDF
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:36px;">
+    <a class="btn btn-primary" href="docs/Reference-letters-and-certificates.pdf" target="_blank" rel="noopener">View all experience letters (PDF)
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ HOBBIES ============ -->
+<section class="section wrap" id="hobbies">
+  <div class="section-head reveal">
+    <p class="eyebrow" data-num="11">Beyond the lab</p>
+    <h2>Off the clock.</h2>
+    <p class="lead">A few things that keep me curious and grounded.</p>
+  </div>
+  <div class="hobbies reveal">
+    <span class="hobby">Cooking</span>
+    <span class="hobby">Walking</span>
+    <span class="hobby">Photography</span>
+    <span class="hobby">Swimming</span>
+    <span class="hobby">Running</span>
+    <span class="hobby">Dogs</span>
+    <span class="hobby">Plants</span>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-bottom:0;">
+      <p class="eyebrow" data-num="12">Contact</p>
+      <h2>Let's talk science, <em>collaboration</em> or community work.</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-links">
+        <a class="clink" href="mailto:bilalrehman.biology@gmail.com">
+          <span class="lab">Email</span>
+          <span class="val">bilalrehman.biology@gmail.com</span>
+          <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a class="clink" href="https://www.linkedin.com/in/bilal-rehman-08ba75194" target="_blank" rel="noopener">
+          <span class="lab">LinkedIn</span>
+          <span class="val">bilal-rehman-08ba75194</span>
+          <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a class="clink" href="https://maps.google.com/?q=Peshawar,Pakistan" target="_blank" rel="noopener">
+          <span class="lab">Location</span>
+          <span class="val">Peshawar, Pakistan</span>
+          <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <a href="mailto:bilalrehman.biology@gmail.com" class="btn btn-primary" style="background:var(--bg);color:var(--ink);">
+        Say hello
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" fill="none"/><polyline points="22 6 12 13 2 6"/></svg>
+      </a>
+    </div>
+    <div class="footer-note">
+      <span>© 2026 Bilal Rehman · Microbiologist</span>
+      <span>Designed simple, on purpose.</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+  // Nav border on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  // Mobile menu
+  const toggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.addEventListener('click', e => { if(e.target.tagName === 'A') navLinks.classList.remove('open'); });
+
+  // Active section highlight
+  const links = [...document.querySelectorAll('.nav-links a')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const sections = [...map.keys()].map(id => document.getElementById(id)).filter(Boolean);
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(en.isIntersecting){
+        links.forEach(l => l.classList.remove('active'));
+        const a = map.get(en.target.id);
+        if(a) a.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+  sections.forEach(s => spy.observe(s));
+
+  // Reveal on scroll
+  const revs = document.querySelectorAll('.reveal');
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); ro.unobserve(en.target); } });
+  }, {rootMargin:'0px 0px -10% 0px', threshold:0.06});
+  revs.forEach(el => ro.observe(el));
+</script>
+
+</body>
+</html>
